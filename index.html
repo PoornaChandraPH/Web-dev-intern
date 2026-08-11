@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Career Roadmap & Placement Readiness Tracker | Poorna Chandra </title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Student Career Roadmap & Placement Readiness Tracker</h1>
+        <p>Plan goals, track readiness, and stay consistent with local progress analytics.</p>
+      </div>
+      <div class="header-actions">
+        <button id="exportBtn" class="btn secondary">Export Data</button>
+        <button id="resetBtn" class="btn danger">Reset Demo</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="dashboard-card span-2">
+        <div class="section-heading">
+          <h2>Dashboard Overview</h2>
+          <span id="readinessBadge" class="badge">Beginner</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Overall Progress</span>
+            <strong id="overallProgressValue">0%</strong>
+            <div class="progress-bar"><div id="overallProgressBar"></div></div>
+          </article>
+          <article class="stat-card">
+            <span>Readiness Score</span>
+            <strong id="readinessScoreValue">0</strong>
+            <div class="progress-bar"><div id="readinessScoreBar"></div></div>
+          </article>
+          <article class="stat-card">
+            <span>Current Streak</span>
+            <strong id="streakValue">0 days</strong>
+            <small>Longest streak: <span id="longestStreakValue">0 days</span></small>
+          </article>
+          <article class="stat-card">
+            <span>Achievements</span>
+            <strong id="achievementCount">0</strong>
+            <small>Unlocked milestones</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Profile</h2>
+        </div>
+        <form id="profileForm" class="stack-form">
+          <input type="text" name="name" placeholder="Student Name" required />
+          <input type="text" name="college" placeholder="College / University" />
+          <input type="text" name="degree" placeholder="Degree / Branch" />
+          <input type="text" name="careerGoal" placeholder="Career Goal" />
+          <input type="text" name="targetRole" placeholder="Target Role" />
+          <input type="text" name="timeline" placeholder="Preparation Timeline" />
+          <button type="submit" class="btn">Save Profile</button>
+        </form>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Career Goal Manager</h2>
+        </div>
+        <form id="goalForm" class="stack-form">
+          <input type="text" name="role" placeholder="Target Job Role" required />
+          <textarea name="objective" placeholder="Objective / Milestone" rows="3"></textarea>
+          <input type="date" name="deadline" required />
+          <select name="status">
+            <option value="active">Active</option>
+            <option value="planning">Planning</option>
+            <option value="achieved">Achieved</option>
+          </select>
+          <button type="submit" class="btn">Add Goal</button>
+        </form>
+        <div id="goalList" class="list-container"></div>
+      </section>
+
+      <section class="dashboard-card span-2">
+        <div class="section-heading">
+          <h2>Roadmap Builder</h2>
+        </div>
+        <form id="roadmapForm" class="stack-form compact-grid">
+          <input type="text" name="title" placeholder="Roadmap Title" required />
+          <select name="category">
+            <option value="Aptitude">Aptitude</option>
+            <option value="Technical">Technical</option>
+            <option value="Projects">Projects</option>
+            <option value="Communication">Communication</option>
+            <option value="Resume">Resume</option>
+            <option value="Interviews">Interviews</option>
+          </select>
+          <input type="date" name="deadline" required />
+          <textarea name="steps" rows="3" placeholder="Roadmap steps separated by commas or line breaks"></textarea>
+          <button type="submit" class="btn">Create Roadmap</button>
+        </form>
+        <div id="roadmapList" class="list-container"></div>
+      </section>
+
+      <section class="dashboard-card span-2">
+        <div class="section-heading">
+          <h2>Task Planner</h2>
+        </div>
+        <div class="toolbar">
+          <input id="taskSearch" type="search" placeholder="Search tasks" />
+          <select id="taskCategoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Aptitude">Aptitude</option>
+            <option value="Technical">Technical</option>
+            <option value="Projects">Projects</option>
+            <option value="Communication">Communication</option>
+            <option value="Resume">Resume</option>
+            <option value="Interviews">Interviews</option>
+          </select>
+          <select id="taskStatusFilter">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="taskPriorityFilter">
+            <option value="all">All Priority</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <form id="taskForm" class="stack-form compact-grid">
+          <input type="text" name="title" placeholder="Task Title" required />
+          <select name="category">
+            <option value="Aptitude">Aptitude</option>
+            <option value="Technical">Technical</option>
+            <option value="Projects">Projects</option>
+            <option value="Communication">Communication</option>
+            <option value="Resume">Resume</option>
+            <option value="Interviews">Interviews</option>
+          </select>
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input type="date" name="deadline" required />
+          <textarea name="notes" rows="2" placeholder="Notes"></textarea>
+          <button type="submit" class="btn">Add Task</button>
+        </form>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Skill Analytics</h2>
+        </div>
+        <div id="categoryStats" class="category-chart"></div>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Recent Activity</h2>
+        </div>
+        <ul id="activityList" class="plain-list"></ul>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Upcoming Goals</h2>
+        </div>
+        <ul id="upcomingGoals" class="plain-list"></ul>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Recommendations</h2>
+        </div>
+        <ul id="recommendationsList" class="plain-list"></ul>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="section-heading">
+          <h2>Achievements</h2>
+        </div>
+        <ul id="achievementList" class="plain-list"></ul>
+      </section>
+
+      <section class="dashboard-card span-2">
+        <div class="section-heading">
+          <h2>History & Insight</h2>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
