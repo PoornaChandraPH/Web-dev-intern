@@ -2,6 +2,8 @@
 
 A browser-based dashboard that helps students organise career preparation into goals, roadmaps, tasks and readiness indicators. Built as an individual project during my web development internship at AENEXZ TECH PRIVATE LIMITED (June to July 2026).
 
+**Live demo:** https://poornachandraph.github.io/Web-dev-intern/
+
 ## Features
 
 - Career goals, roadmap builder and task planner
@@ -17,7 +19,7 @@ HTML5, CSS3, JavaScript and localStorage. There are no dependencies and no build
 
 ## Run it
 
-Download the files and open `index.html` in a browser.
+Open the live demo, or download the files and open `index.html` in a browser.
 
 ## Tests
 
