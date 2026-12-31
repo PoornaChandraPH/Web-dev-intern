@@ -408,8 +408,16 @@ function recordHistory(title, type) {
   saveState();
 }
 
+// Uses the visitor's local date. toISOString() gives the UTC date, which is a day behind in India before 5:30 am.
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 function updateStreak() {
-  const date = new Date().toISOString().slice(0, 10);
+  const date = localDateKey();
   const dailyMap = state.streaks.dailyActivity || {};
   dailyMap[date] = (dailyMap[date] || 0) + 1;
 
@@ -545,7 +553,7 @@ function now() {
 function nextDate(daysAhead) {
   const date = new Date();
   date.setDate(date.getDate() + daysAhead);
-  return date.toISOString().slice(0, 10);
+  return localDateKey(date);
 }
 
 function escapeHtml(value) {
